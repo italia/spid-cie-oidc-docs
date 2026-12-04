@@ -40,6 +40,10 @@ The JOSE header MUST contain the *cty* parameter (Content Type) configured to *J
 
 The UserInfo Endpoint returns user attributes explicitly requested through the **claims** parameter or through the use of the **scope** parameter in the Authentication Request.
 
+.. admonition:: |cieid-icon|
+
+  If a requested attribute is not known to the OP, or is only partially known, the related claim MAY be absent from the UserInfo response (see :ref:`User attributes <user_claims>`). The RP MUST handle the absence of the claim without raising blocking validation errors.
+
 .. code-block:: http
 
   HTTP/1.1 200 OK

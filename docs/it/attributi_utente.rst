@@ -7,6 +7,15 @@ Tabella attributi utente
 
 La seguente tabella riporta l'elenco degli attributi utente supportati da SPID e/o CIE. La variable ``$PREFIX=https://attributes.eid.gov.it`` rappresenta il namespace.
 
+.. admonition:: |cieid-icon|
+
+  Se il dato è noto all'OP, l'OP DEVE valorizzare il relativo claim e DEVE rilasciarlo all'RP che lo richiede; altrimenti l'OP PUÒ omettere il claim. In particolare, non vengono rilasciati:
+
+  - *given_name*, per i titolari identificati con il solo cognome, e *family_name*, per i titolari identificati con il solo nome;
+  - *birthdate*, quando la data di nascita non è nota o è nota solo parzialmente (ad esempio senza il giorno, oppure senza giorno e mese): in tal caso non viene rilasciata alcuna data parziale o approssimata.
+
+  Un claim omesso è assente sia dall'ID Token sia dalla UserInfo response. L'RP DEVE gestire l'assenza di tali claim senza generare errori di validazione bloccanti.
+
 .. list-table:: 
    :widths: 20 40 1
    :header-rows: 1
@@ -39,6 +48,8 @@ La seguente tabella riporta l'elenco degli attributi utente supportati da SPID e
 
        ``"given_name":"Giovanni Mario"``
 
+       **CIE id**: non viene rilasciato per i titolari identificati con il solo cognome (vedi la nota sopra la tabella).
+
      - |spid-icon| |cieid-icon|
    * - **family_name** |br| Categoria: anagrafica
      - Cognome. String. Stringa composta da una sequenza di parole con carattere iniziale maiuscolo,
@@ -47,6 +58,8 @@ La seguente tabella riporta l'elenco degli attributi utente supportati da SPID e
        Esempio:
 
        ``"family_name":"Bianchi Verdi"``
+
+       **CIE id**: non viene rilasciato per i titolari identificati con il solo nome (vedi la nota sopra la tabella).
 
      - |spid-icon| |cieid-icon|
    * - **place_of_birth** |br| Categoria: anagrafica
@@ -75,6 +88,8 @@ La seguente tabella riporta l'elenco degli attributi utente supportati da SPID e
        Esempio: |br|
 
        ``"birthdate":"2002-09-24"``
+
+       **CIE id**: non viene rilasciato se la data di nascita non è nota o è nota solo parzialmente; non viene mai rilasciata una data parziale o approssimata (vedi la nota sopra la tabella).
 
      - |spid-icon| |cieid-icon|
    * - **gender** |br| Categoria: anagrafica

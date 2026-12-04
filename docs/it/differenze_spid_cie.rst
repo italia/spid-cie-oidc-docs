@@ -38,6 +38,12 @@ SPID non consente di rilasciare gli attributi dell'utente all'interno dell'ID To
 In CIE id gli attributi dell'utente sono disponibili sia nell'ID Token e sia nella UserInfo response. Inoltre, il CIE id supporta la criptazione dell'ID Token.
 
 
+Attributi non disponibili
++++++++++++++++++++++++++
+
+In CIE id, se un attributo anagrafico non è noto o è noto solo parzialmente all'OP, il relativo claim può essere omesso dalla risposta (ID Token e UserInfo response). Per i dettagli vedi la :ref:`Tabella attributi utente <user_claims>`.
+
+
 Refresh Token
 +++++++++++++
 

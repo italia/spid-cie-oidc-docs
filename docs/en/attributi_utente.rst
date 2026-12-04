@@ -7,6 +7,15 @@ User attributes
 
 The following table shows the list of user attributes supported by SPID and/or CIE. The variable ``$PREFIX=https://attributes.eid.gov.it`` represents the namespace.
 
+.. admonition:: |cieid-icon|
+
+  If the data is known to the OP, the OP MUST set the related claim and MUST release it to the RP that requests it; otherwise, the OP MAY omit the claim. In particular, the following claims are not released:
+
+  - *given_name*, for users identified only by their last name, and *family_name*, for users identified only by their first name;
+  - *birthdate*, when the date of birth is not known or is only partially known (for example, without the day, or without day and month): in this case no partial or approximate date is released.
+
+  An omitted claim is absent from both the ID Token and the UserInfo response. The RP MUST handle the absence of these claims without raising blocking validation errors.
+
 .. list-table:: 
    :widths: 20 40 1
    :header-rows: 1
@@ -42,6 +51,8 @@ The following table shows the list of user attributes supported by SPID and/or C
 
        ``"given_name":"Giovanni Mario"``
 
+       **CIE id**: not released for holders identified by surname only (see the note above the table).
+
      - |spid-icon| |cieid-icon|
    * - **family_name** |br| Category:registry
      - Last name. String. String composed by a sequence of words, separated by single spaces, each starting with a capital letter.
@@ -49,6 +60,8 @@ The following table shows the list of user attributes supported by SPID and/or C
        Example:
 
        ``"family_name":"Bianchi Verdi"``
+
+       **CIE id**: not released for holders identified by given name only (see the note above the table).
 
      - |spid-icon| |cieid-icon|
    * - **place_of_birth** |br| Category:registry
@@ -76,6 +89,8 @@ The following table shows the list of user attributes supported by SPID and/or C
        Example: |br|
 
        ``"birthdate":"2002-09-24"``
+
+       **CIE id**: not released if the date of birth is unknown or only partially known; no partial or approximate date is ever released (see the note above the table).
 
      - |spid-icon| |cieid-icon|
    * - **gender** |br| Category:registry

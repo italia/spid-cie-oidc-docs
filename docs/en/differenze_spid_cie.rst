@@ -43,6 +43,12 @@ In CIE id the user attributes are available in both ID Token and UserInfo respon
 Moreover, CIE id allows the ID Token encryption.
 
 
+Unavailable attributes
+++++++++++++++++++++++
+
+In CIE id, if a user attribute is not known to the OP, or is only partially known, the related claim MAY be omitted from the response (ID Token and UserInfo response). For further details see :ref:`User attributes <user_claims>`.
+
+
 Refresh Token
 +++++++++++++
 
