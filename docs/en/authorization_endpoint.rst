@@ -193,6 +193,8 @@ Parameters **scope** and **claims**
 
   The attributes requested by the parameter **scope** are available both in the ID Token and in the *userinfo endpoint* response.
 
+  If the data of an attribute is not known to the OP, or is only partially known, the corresponding claim MAY be omitted from the response even if requested through the **scope** or **claims** parameters; this may concern *given_name*, *family_name* and *birthdate* (see :ref:`User attributes <user_claims>`). The RP MUST handle the absence of these claims without raising blocking validation errors.
+
   .. warning::
 
     If in the **scope** parameter there was only the *openid* value and the **claims** parameter was not present or valued, the response of the userinfo endpoint would not have any user attributes but only the claim **sub**.
